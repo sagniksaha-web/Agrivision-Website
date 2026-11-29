@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseases | Agri Vision</title>
+
+  <link rel="stylesheet" href="../dist/output.css" />
+  <!-- font awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body class="bg-white text-gray-900 antialiased overflow-x-hidden">
+
+  <!-- navbar -->
+  <header class="relative z-30 w-full bg-white font-['DM_Sans',sans-serif] shadow-[0_1px_0_rgba(0,0,0,0.06)]">
+
+    <div class="mx-auto grid h-18 w-full max-w-250 grid-cols-[1fr_auto] items-center px-3 sm:px-5 md:grid-cols-[1fr_auto_1fr]">
+
+      <!-- logo -->
+      <a href="./diseases.html" class="shrink-0 justify-self-start">
+        <img src="../images/navlogo.png" alt="Agri Vision" class="h-9 w-auto sm:h-11">
+      </a>
+
+      <!-- links (desktop) -->
+      <nav class="hidden items-center gap-5 text-[12px] font-semibold leading-none text-black md:flex lg:gap-8">
+
+        <a href="../index.html" class="transition hover:text-[#358A2F]">Home</a>
+
+        <a href="./about_us.html" class="flex items-center gap-1 transition hover:text-[#358A2F]">
+          About Us
+          <i class="fa-solid fa-chevron-down text-[8px]"></i>
+        </a>
+
+        <a href="./diseases.html"
+          class="relative py-2 text-[#358A2F] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-[#6dbe45]">Diseases</a>
+
+        <a href="./crops.html" class="transition hover:text-[#358A2F]">Crops</a>
+
+        <a href="./how-it-works.html" class="transition hover:text-[#358A2F]">How It Works</a>
+
+        <a href="./articles.html" class="transition hover:text-[#358A2F]">Articles</a>
+
+        <a href="./contact.html" class="transition hover:text-[#358A2F]">Contact</a>
+
+      </nav>
+
+      <!-- login button and menu icon -->
+      <div class="flex items-center justify-end gap-3">
+
+        <a href="#"
+          class="group hidden h-11 items-center gap-4 rounded-full bg-[#1f5a2b] pl-6 pr-1.5 text-[13px] font-medium text-white transition hover:bg-[#184a23] sm:flex">
+          Login
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-[#d4f56b] text-[#1f5a2b] transition group-hover:translate-x-0.5">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </span>
+        </a>
+
+        <button id="menuBtn"
+          class="flex h-9 w-9 items-center justify-center rounded-md border border-gray-300 text-black md:hidden"
+          type="button">
+          <i class="fa-solid fa-bars text-[15px]"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="hidden border-t border-gray-200 bg-white px-5 py-4 md:hidden">
+      <nav class="flex flex-col gap-4 text-[13px] font-semibold text-gray-700">
+        <a href="../index.html" class="hover:text-[#358A2F]">Home</a>
+        <a href="./about_us.html" class="hover:text-[#358A2F]">About Us</a>
+        <a href="./diseases.html" class="hover:text-[#358A2F]">Diseases</a>
+        <a href="./crops.html" class="hover:text-[#358A2F]">Crops</a>
+        <a href="./how-it-works.html" class="hover:text-[#358A2F]">How It Works</a>
+        <a href="./articles.html" class="hover:text-[#358A2F]">Articles</a>
+        <a href="./contact.html" class="hover:text-[#358A2F]">Contact</a>
+        <a href="#"
+          class="mt-1 inline-flex w-fit items-center gap-2 rounded-lg bg-[#2f7d32] px-4 py-2.5 text-[12px] font-semibold text-white sm:hidden">
+          Login
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="overflow-x-hidden">
+
+    <!-- hero -->
+    <section
+      class="relative overflow-hidden bg-linear-to-r from-[#D9EBDD] via-[#6BAA75] to-[#D9EBDD] font-['DM_Sans',sans-serif]">
+      <div class="mx-auto grid max-w-250 items-center gap-8 px-3 py-10 sm:gap-10 sm:px-5 sm:py-14 md:grid-cols-2 md:py-20">
+
+        <!-- left text -->
+        <div class="min-w-0">
+          <h1 class="text-[34px] font-semibold leading-tight tracking-tight text-black sm:text-[42px] md:text-[44px]">
+            Spot Plant Disease<br />
+            <span class="text-[#358A2F]">Before They Spread</span>
+          </h1>
+          <p class="mt-5 max-w-md text-[13px] leading-5 text-neutral-900">
+            AGRI-VISION is an AI-powered agricultural platform that helps farmers and plant lovers
+            identify plant diseases.
+          </p>
+          <a href="./diseases.html"
+            class="mt-6 inline-flex h-9 items-center gap-2 rounded-lg bg-[#2f6f2c] px-4 text-[11px] font-semibold text-white transition hover:bg-[#245a22]">
+            Explore Our Platform <i class="fa-solid fa-arrow-right text-[9px]"></i>
+          </a>
+        </div>
+
+        <!-- right side graphic -->
+        <div class="relative mx-auto aspect-405/334 w-full max-w-[20rem] sm:max-w-md lg:ml-auto lg:mr-0 lg:max-w-140">
+
+          <div class="absolute inset-0"
+            style="background:radial-gradient(circle at 45% 51.5%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.1) 8%, rgba(255,255,255,0) 30%);">
+          </div>
+
+          <div
+            class="absolute left-[45.2%] top-[51.5%] aspect-square w-[65.7%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-white">
+          </div>
+
+          <div
+            class="absolute left-[45.2%] top-[51.5%] aspect-square w-[56.3%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-white">
+            <img src="../images/disease-banner_img.png" alt="">
+          </div>
+
+          <div
+            class="absolute left-[12.3%] top-[18.6%] flex aspect-square w-[12.8%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md">
+            <img src="../images/natural-food.svg" alt="" class="h-auto w-5 sm:w-10 md:w-12 lg:w-10">
+          </div>
+
+          <div
+            class="absolute left-[80.7%] top-[18.6%] flex aspect-square w-[12.8%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md">
+            <img src="../images/scan-search.svg" alt="" class="h-auto w-5 sm:w-10 md:w-12 lg:w-10">
+          </div>
+
+          <div
+            class="absolute left-[13.8%] top-[86%] flex aspect-square w-[12.8%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md">
+            <img src="../images/artificial-intelligence-04.svg" alt="" class="h-auto w-5 sm:w-10 md:w-12 lg:w-10">
+          </div>
+
+          <div
+            class="absolute left-[80.7%] top-[86%] flex aspect-square w-[12.8%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md">
+            <img src="../images/search-list-01.svg" alt="" class="h-auto w-5 sm:w-10 md:w-12 lg:w-10">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- disease library -->
+    <section id="disease-library" class="overflow-x-hidden bg-white py-12 font-['DM_Sans',sans-serif] lg:py-16">
+
+      <div class="mx-auto max-w-300 px-3 sm:px-5">
+
+        <!-- heading -->
+        <div class="text-center">
+          <div class="flex items-center justify-center gap-3">
+            <div class="hidden h-px w-12 bg-gray-700 sm:block"></div>
+            <span class="text-[13px] font-medium leading-5 text-[#1E8211]">Disease Library</span>
+            <div class="hidden h-px w-12 bg-gray-700 sm:block"></div>
+          </div>
+
+          <h2 class="mt-1.5 text-[26px] font-bold leading-[1.2] text-black sm:text-[32px]">
+            Identify What Is <span class="text-[#358A2F]">Affecting Your Crop</span>
+          </h2>
+        </div>
+
+        <!-- search and filter bar -->
+        <div class="mt-8 flex flex-col gap-3 rounded-xl bg-[#eaf5c9] p-1.5 sm:flex-row sm:items-center sm:gap-0">
+
+          <div class="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-lg bg-white px-3 sm:max-w-70">
+            <i class="fa-solid fa-magnifying-glass text-[10px] text-gray-500"></i>
+            <input type="text" id="diseaseSearch" placeholder="Search Name, Disease & Tips..."
+              aria-label="Search diseases"
+              class="h-full w-full min-w-0 bg-transparent text-[10px] text-gray-900 outline-none placeholder:text-gray-500">
+          </div>
+
+          <div class="grid flex-1 grid-cols-4 gap-1.5 sm:ml-3 sm:gap-2">
+            <button type="button" data-filter="all"
+              class="filter-btn h-8 rounded-lg bg-[#2f7d32] text-[10px] font-semibold text-white transition">All</button>
+            <button type="button" data-filter="fungal"
+              class="filter-btn h-8 rounded-lg bg-white/70 text-[10px] font-semibold text-gray-800 transition">Fungal</button>
+            <button type="button" data-filter="bacterial"
+              class="filter-btn h-8 rounded-lg bg-white/70 text-[10px] font-semibold text-gray-800 transition">Bacterial</button>
+            <button type="button" data-filter="viral"
+              class="filter-btn h-8 rounded-lg bg-white/70 text-[10px] font-semibold text-gray-800 transition">Viral</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- slider -->
+      <div class="relative mx-auto mt-6 max-w-300">
+
+        <div id="diseaseTrack"
+          class="flex snap-x snap-mandatory gap-8 overflow-x-auto scroll-smooth scroll-pl-4 py-6 pl-4 pr-4 [scrollbar-none] [&::-webkit-scrollbar]:hidden sm:gap-14 sm:scroll-pl-6 sm:pl-6 sm:pr-6">
+
+          <!-- card 1 -->
+          <div data-type="bacterial" data-name="bacterial leaf spot tomato"
+            class="dis-card relative h-62 w-68 shrink-0 snap-start rounded-[20px] bg-linear-to-br from-[#f4fbf2] via-[#e2f3de] to-[#a6d4a0] shadow-[0_8px_24px_rgba(0,0,0,0.07)]">
+
+            <img src="../images/leaf-diseased.png" alt="Bacterial leaf spot on tomato leaf" draggable="false"
+              class="pointer-events-none absolute -left-6 top-1/2 h-45 w-40 -translate-y-1/2 object-contain drop-shadow-[0_8px_10px_rgba(0,0,0,0.25)]">
+
+            <div class="absolute inset-y-0 left-32 right-5 flex flex-col justify-center">
+              <span
+                class="w-fit rounded-full border border-[#e8a3ab] bg-[#fdecee] px-2 py-0.5 text-[10px] font-medium leading-3 text-[#b4232f]">Bacterial</span>
+              <h3 class="mt-2 text-[17px] font-bold leading-5 text-[#1d3a22]">Bacterial Leaf Spot</h3>
+              <div class="mt-2.5 flex items-center gap-2">
+                <span class="text-[17px] leading-none">🍅</span>
+                <span class="text-[14px] font-medium leading-5 text-[#2f5a33]">Tomato</span>
+              </div>
+              <p class="mt-2 text-[10.5px] leading-3.5 text-[#4a5b4c]">Small , water soaked spots that
+                enlarge and turn brown.</p>
+              <a href="./explore-disease.html"
+                class="mt-3 inline-flex h-9 w-fit items-center gap-2 rounded-lg bg-[#1f5a2b] px-5 text-[11px] font-semibold text-white transition hover:bg-[#184a23]">
+                Explore Now <i class="fa-solid fa-arrow-right text-[9px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- card 2 -->
+          <div data-type="fungal" data-name="late bright leaf potato"
+            class="dis-card relative h-62 w-68 shrink-0 snap-start rounded-[20px] bg-linear-to-br from-[#f4fbf2] via-[#e2f3de] to-[#a6d4a0] shadow-[0_8px_24px_rgba(0,0,0,0.07)]">
+
+            <img src="../images/late-leaf.png" alt="Late blight on potato leaf" draggable="false"
+              class="pointer-events-none absolute -left-6 top-1/2 h-45 w-40 -translate-y-1/2 object-contain drop-shadow-[0_8px_10px_rgba(0,0,0,0.25)]">
+
+            <div class="absolute inset-y-0 left-32 right-5 flex flex-col justify-center">
+              <span
+                class="w-fit rounded-full border border-[#e8a3ab] bg-[#fdecee] px-2 py-0.5 text-[10px] font-medium leading-3 text-[#b4232f]">Oomycete</span>
+              <h3 class="mt-2 text-[17px] font-bold leading-5 text-[#1d3a22]">Late Bright Leaf</h3>
+              <div class="mt-2.5 flex items-center gap-2">
+                <span class="text-[17px] leading-none">🥔</span>
+                <span class="text-[14px] font-medium leading-5 text-[#2f5a33]">Potato</span>
+              </div>
+              <p class="mt-2 text-[10.5px] leading-3.5 text-[#4a5b4c]">Small , water soaked spots that
+                enlarge and turn brown.</p>
+              <a href="#"
+                class="mt-3 inline-flex h-9 w-fit items-center gap-2 rounded-lg bg-[#1f5a2b] px-5 text-[11px] font-semibold text-white transition hover:bg-[#184a23]">
+                Explore Now <i class="fa-solid fa-arrow-right text-[9px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- card 3 -->
+          <div data-type="fungal" data-name="rust wheat"
+            class="dis-card relative h-62 w-68 shrink-0 snap-start rounded-[20px] bg-linear-to-br from-[#f4fbf2] via-[#e2f3de] to-[#a6d4a0] shadow-[0_8px_24px_rgba(0,0,0,0.07)]">
+
+            <img src="../images/rust.png" alt="Rust on wheat leaf" draggable="false"
+              class="pointer-events-none absolute -left-6 top-1/2 h-45 w-40 -translate-y-1/2 object-contain drop-shadow-[0_8px_10px_rgba(0,0,0,0.25)]">
+
+            <div class="absolute inset-y-0 left-32 right-5 flex flex-col justify-center">
+              <span
+                class="w-fit rounded-full border border-[#e8a3ab] bg-[#fdecee] px-2 py-0.5 text-[10px] font-medium leading-3 text-[#b4232f]">Fungal</span>
+              <h3 class="mt-2 text-[17px] font-bold leading-5 text-[#1d3a22]">Rust</h3>
+              <div class="mt-2.5 flex items-center gap-2">
+                <span class="text-[17px] leading-none">🌾</span>
+                <span class="text-[14px] font-medium leading-5 text-[#2f5a33]">Wheat</span>
+              </div>
+              <p class="mt-2 text-[10.5px] leading-3.5 text-[#4a5b4c]">Small , water soaked spots that
+                enlarge and turn brown.</p>
+              <a href="#"
+                class="mt-3 inline-flex h-9 w-fit items-center gap-2 rounded-lg bg-[#1f5a2b] px-5 text-[11px] font-semibold text-white transition hover:bg-[#184a23]">
+                Explore Now <i class="fa-solid fa-arrow-right text-[9px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- card 4 -->
+          <div data-type="fungal" data-name="early blight tomato"
+            class="dis-card relative h-62 w-68 shrink-0 snap-start rounded-[20px] bg-linear-to-br from-[#f4fbf2] via-[#e2f3de] to-[#a6d4a0] shadow-[0_8px_24px_rgba(0,0,0,0.07)]">
+
+            <img src="../images/leaf-diseased.png" alt="Early blight on tomato leaf" draggable="false"
+              class="pointer-events-none absolute -left-6 top-1/2 h-45 w-40 -translate-y-1/2 object-contain drop-shadow-[0_8px_10px_rgba(0,0,0,0.25)]">
+
+            <div class="absolute inset-y-0 left-32 right-5 flex flex-col justify-center">
+              <span
+                class="w-fit rounded-full border border-[#e8a3ab] bg-[#fdecee] px-2 py-0.5 text-[10px] font-medium leading-3 text-[#b4232f]">Fungal</span>
+              <h3 class="mt-2 text-[17px] font-bold leading-5 text-[#1d3a22]">Early Blight</h3>
+              <div class="mt-2.5 flex items-center gap-2">
+                <span class="text-[17px] leading-none">🍅</span>
+                <span class="text-[14px] font-medium leading-5 text-[#2f5a33]">Tomato</span>
+              </div>
+              <p class="mt-2 text-[10.5px] leading-3.5 text-[#4a5b4c]">Small , water soaked spots that
+                enlarge and turn brown.</p>
+              <a href="#"
+                class="mt-3 inline-flex h-9 w-fit items-center gap-2 rounded-lg bg-[#1f5a2b] px-5 text-[11px] font-semibold text-white transition hover:bg-[#184a23]">
+                Explore Now <i class="fa-solid fa-arrow-right text-[9px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- card 5 -->
+          <div data-type="viral" data-name="mosaic virus tomato"
+            class="dis-card relative h-62 w-68 shrink-0 snap-start rounded-[20px] bg-linear-to-br from-[#f4fbf2] via-[#e2f3de] to-[#a6d4a0] shadow-[0_8px_24px_rgba(0,0,0,0.07)]">
+
+            <img src="../images/late-leaf.png" alt="Mosaic virus on tomato leaf" draggable="false"
+              class="pointer-events-none absolute -left-6 top-1/2 h-45 w-40 -translate-y-1/2 object-contain drop-shadow-[0_8px_10px_rgba(0,0,0,0.25)]">
+
+            <div class="absolute inset-y-0 left-32 right-5 flex flex-col justify-center">
+              <span
+                class="w-fit rounded-full border border-[#e8a3ab] bg-[#fdecee] px-2 py-0.5 text-[10px] font-medium leading-3 text-[#b4232f]">Viral</span>
+              <h3 class="mt-2 text-[17px] font-bold leading-5 text-[#1d3a22]">Mosaic Virus</h3>
+              <div class="mt-2.5 flex items-center gap-2">
+                <span class="text-[17px] leading-none">🍅</span>
+                <span class="text-[14px] font-medium leading-5 text-[#2f5a33]">Tomato</span>
+              </div>
+              <p class="mt-2 text-[10.5px] leading-3.5 text-[#4a5b4c]">Small , water soaked spots that
+                enlarge and turn brown.</p>
+              <a href="#"
+                class="mt-3 inline-flex h-9 w-fit items-center gap-2 rounded-lg bg-[#1f5a2b] px-5 text-[11px] font-semibold text-white transition hover:bg-[#184a23]">
+                Explore Now <i class="fa-solid fa-arrow-right text-[9px]"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- right side white fade -->
+        <div
+          class="pointer-events-none absolute inset-y-0 right-0 w-16 bg-linear-to-l from-white via-white/80 to-transparent sm:w-24">
+        </div>
+      </div>
+    </section>
+
+    <!-- three steps -->
+    <section id="steps" class="overflow-x-hidden bg-white py-12 font-['DM_Sans',sans-serif] lg:py-16">
+
+      <div class="mx-auto max-w-300 px-3 sm:px-5">
+
+        <div class="text-center">
+          <div class="flex items-center justify-center gap-3">
+            <div class="hidden h-px w-12 bg-[#1E8211] sm:block"></div>
+            <span class="text-[13px] font-semibold leading-5 text-[#1E8211]">How To Identify</span>
+            <div class="hidden h-px w-12 bg-[#1E8211] sm:block"></div>
+          </div>
+
+          <h2 class="mt-1.5 text-[26px] font-bold leading-[1.2] text-black sm:text-[32px]">
+            <span class="text-[#358A2F]">Three Steps</span> To Check Your Plant
+          </h2>
+        </div>
+
+        <div class="mt-10 grid gap-10 md:grid-cols-3 md:gap-4">
+
+          <!-- step 1 -->
+          <div class="flex flex-col items-center text-center">
+            <span
+              class="relative z-10 grid h-12 w-12 place-items-center rounded-full bg-[#2f7d32] text-white shadow-md">
+              <img src="../images/upload-img.svg" alt="" class="w-6 h-6">
+            </span>
+            <div
+              class="-mt-3 flex h-14 w-full items-center justify-center bg-[#cdeec7] pt-2 text-[14px] font-bold text-black"
+              style="clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,8% 50%);">
+              Upload Image
+            </div>
+            <p class="mt-3 max-w-60 text-[10px] leading-4 text-gray-700">Check leaves, stems and fruit for spots, colour
+              changes, coatings or wilting.</p>
+          </div>
+
+          <!-- step 2 -->
+          <div class="flex flex-col items-center text-center">
+            <span
+              class="relative z-10 grid h-12 w-12 place-items-center rounded-full bg-[#2f7d32] text-white shadow-md">
+              <img src="../images/arti-int.svg" alt="" class="w-6 h-6">
+            </span>
+            <div
+              class="-mt-3 flex h-14 w-full items-center justify-center bg-[#cdeec7] pt-2 text-[14px] font-bold text-black"
+              style="clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,8% 50%);">
+              AI Analysis
+            </div>
+            <p class="mt-3 max-w-60 text-[10px] leading-4 text-gray-700">Check leaves, stems and fruit for spots, colour
+              changes, coatings or wilting.</p>
+          </div>
+
+          <!-- step 3 -->
+          <div class="flex flex-col items-center text-center">
+            <span
+              class="relative z-10 grid h-12 w-12 place-items-center rounded-full bg-[#2f7d32] text-white shadow-md">
+              <img src="../images/draft.svg" alt="" class="w-6 h-6">
+            </span>
+            <div
+              class="-mt-3 flex h-14 w-full items-center justify-center bg-[#cdeec7] pt-2 text-[14px] font-bold text-black"
+              style="clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,8% 50%);">
+              Take Action
+            </div>
+            <p class="mt-3 max-w-60 text-[10px] leading-4 text-gray-700">Check leaves, stems and fruit for spots, colour
+              changes, coatings or wilting.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- why agri vision -->
+    <section id="why" class="overflow-x-hidden bg-white py-12 font-['DM_Sans',sans-serif] lg:py-16">
+
+      <div class="mx-auto max-w-300 px-3 sm:px-5">
+
+        <div class="grid items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-15">
+
+          <!-- image -->
+          <div class="aspect-4/3 w-full overflow-hidden rounded-2xl md:aspect-18/13">
+            <img src="../images/why-agri.png" alt="Farmer scanning a plant with a phone"
+              class="h-full w-full object-cover">
+          </div>
+
+          <!-- text -->
+          <div class="min-w-0">
+
+            <div class="flex items-center gap-3">
+              <span class="text-[13px] font-medium leading-5 text-[#1E8211]">Why Agri Vision</span>
+              <div class="h-px w-12 bg-gray-700"></div>
+            </div>
+
+            <h2 class="mt-2 text-[26px] font-bold leading-[1.2] text-black sm:text-[30px]">
+              <span class="text-[#358A2F]">Prevention</span> Is Better Then Cure
+            </h2>
+
+            <ul class="mt-4 flex flex-col gap-3">
+              <li class="flex items-center gap-2.5">
+                <span
+                  class="grid h-4 w-4 shrink-0 place-items-center rounded-full border border-[#2f7d32] text-[#2f7d32]">
+                  <i class="fa-solid fa-check text-[7px]"></i>
+                </span>
+                <span class="text-[11px] leading-4 text-gray-900">Works with just battered camera, no special
+                  equipment</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span
+                  class="grid h-4 w-4 shrink-0 place-items-center rounded-full border border-[#2f7d32] text-[#2f7d32]">
+                  <i class="fa-solid fa-check text-[7px]"></i>
+                </span>
+                <span class="text-[11px] leading-4 text-gray-900">Clear, practical advice in simple language</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span
+                  class="grid h-4 w-4 shrink-0 place-items-center rounded-full border border-[#2f7d32] text-[#2f7d32]">
+                  <i class="fa-solid fa-check text-[7px]"></i>
+                </span>
+                <span class="text-[11px] leading-4 text-gray-900">Fast results, so you can act when there is still
+                  time</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span
+                  class="grid h-4 w-4 shrink-0 place-items-center rounded-full border border-[#2f7d32] text-[#2f7d32]">
+                  <i class="fa-solid fa-check text-[7px]"></i>
+                </span>
+                <span class="text-[11px] leading-4 text-gray-900">Your recent diagnoses saved and easy to revisit</span>
+              </li>
+            </ul>
+
+            <a href="../crops.html"
+              class="group relative mt-6 inline-flex h-9 items-center gap-2 overflow-hidden rounded-lg bg-[#2f6f2c] px-4 text-[11px] font-semibold text-white">
+
+              <span
+                class="absolute inset-y-0 left-0 w-[200%] -translate-x-full rounded-r-[100%] bg-[#3f8c3a] transition-transform duration-700 ease-out group-hover:translate-x-0"></span>
+
+              <span class="relative">Explore Features</span>
+              <i class="fa-solid fa-arrow-right relative text-[9px]"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- cta banner -->
+    <section id="cta" class="overflow-x-hidden bg-white px-3 pb-16 pt-6 font-['DM_Sans',sans-serif] sm:px-5 lg:pb-20">
+
+      <div
+        class="mx-auto flex max-w-300 flex-col items-center rounded-2xl bg-[#2a7a33] px-3 py-10 text-center text-white sm:px-6 md:py-12">
+
+        <h2 class="text-[24px] font-bold leading-tight sm:text-[40px]">Found something unusual on a leaf?</h2>
+
+        <p class="mt-3 max-w-80 text-[10px] leading-4 text-white/90">Start with Agri Vision and get some
+          disease info with one snapshot from there.</p>
+
+        <a href="#"
+          class="mt-5 inline-flex h-8 items-center rounded-md bg-white px-4 text-[10px] font-semibold text-[#1f5a2b] transition hover:bg-[#eaf5c9]">
+          Try Disease Identification
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- footer -->
+  <footer id="contact"
+    class="relative min-h-130.5 overflow-hidden bg-[#fdfcf6] font-['DM_Sans',sans-serif] text-[#111]">
+
+    <!-- background image -->
+    <div class="absolute inset-x-0 bottom-0 z-0 h-90 lg:inset-0 lg:h-full">
+      <img src="../images/footer-img.png" alt="Green farmland background"
+        class="h-full w-full object-cover object-bottom">
+
+      <div class="absolute inset-0 lg:hidden"
+        style="background:linear-gradient(to bottom,#fdfcf6 0%,rgba(253,252,246,0.7) 35%,rgba(253,252,246,0) 75%);">
+      </div>
+
+      <div class="absolute inset-0 hidden lg:block"
+        style="background:linear-gradient(to bottom,#fdfcf6 0%,rgba(253,252,246,0.92) 30%,rgba(253,252,246,0.4) 52%,rgba(253,252,246,0) 63%);">
+      </div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-302.5 px-3 pb-55 pt-16 sm:px-5 sm:pt-24 lg:px-8 lg:pb-40 xl:px-0">
+
+      <div
+        class="grid grid-cols-1 gap-x-6 gap-y-10 min-[400px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr] xl:grid-cols-[621px_202px_202px_1fr] xl:gap-x-0">
+
+        <!-- logo and social -->
+        <div class="col-span-1 min-[400px]:col-span-2 sm:col-span-3 lg:col-span-1">
+
+          <a href="./diseases.html" class="inline-block">
+            <img src="../images/navlogo.png" alt="Agri Vision" class="h-14 w-auto">
+          </a>
+
+          <p class="mt-5 max-w-87.5 text-[14px] leading-6 text-[#111]">
+            Empowering farmers with smart insights for healthier crops and a more sustainable future
+          </p>
+
+          <div class="mt-4 flex items-center gap-2">
+            <a href="#" aria-label="Facebook"
+              class="flex h-8 w-8 items-center justify-center rounded-[9px] border border-gray-200/90 bg-white/60 text-[12px] text-[#222] shadow-sm backdrop-blur-sm transition hover:text-[#358A2F]">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="#" aria-label="Instagram"
+              class="flex h-8 w-8 items-center justify-center rounded-[9px] border border-gray-200/90 bg-white/60 text-[12px] text-[#222] shadow-sm backdrop-blur-sm transition hover:text-[#358A2F]">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#" aria-label="Google"
+              class="flex h-8 w-8 items-center justify-center rounded-[9px] border border-gray-200/90 bg-white/60 text-[12px] text-[#222] shadow-sm backdrop-blur-sm transition hover:text-[#358A2F]">
+              <i class="fa-brands fa-google"></i>
+            </a>
+          </div>
+
+          <p class="mt-6 text-[13px] leading-6 text-[#111]">© 2026 <a href="./diseases.html"
+              class="hover:text-[#8dc63f]">Agri Vision.</a></p>
+        </div>
+
+        <!-- platform -->
+        <div>
+          <h4 class="text-[18px] font-semibold leading-none text-[#111]">Platform</h4>
+          <ul class="mt-6 space-y-4 text-[13px] leading-5 text-[#111]">
+            <li><a href="../index.html" class="transition hover:text-[#358A2F]">Home</a></li>
+            <li><a href="./about_us.html" class="transition hover:text-[#358A2F]">About Us</a></li>
+            <li><a href="./crops.html" class="transition hover:text-[#358A2F]">Explore Crops</a></li>
+            <li><a href="./diseases.html" class="transition hover:text-[#358A2F]">Plant Disease</a></li>
+            <li><a href="./how-it-works.html" class="transition hover:text-[#358A2F]">How it works</a></li>
+            <li><a href="../index.html#analysis" class="transition hover:text-[#358A2F]">AI Plant Analysis</a></li>
+          </ul>
+        </div>
+
+        <!-- resources -->
+        <div>
+          <h4 class="text-[18px] font-semibold leading-none text-[#111]">Resources</h4>
+          <ul class="mt-6 space-y-4 text-[13px] leading-5 text-[#111]">
+            <li><a href="../index.html#analysis" class="transition hover:text-[#358A2F]">Analyse Plant</a></li>
+            <li><a href="./diseases.html" class="transition hover:text-[#358A2F]">Disease Library</a></li>
+            <li><a href="./crops.html" class="transition hover:text-[#358A2F]">Crop Knowledge</a></li>
+            <li><a href="./contact.html" class="transition hover:text-[#358A2F]">Help &amp; Guide</a></li>
+          </ul>
+        </div>
+
+        <!-- legal -->
+        <div>
+          <h4 class="text-[18px] font-semibold leading-none text-[#111]">Legal</h4>
+          <ul class="mt-6 space-y-4 text-[13px] leading-5 text-[#111]">
+            <li><a href="#" class="transition hover:text-[#358A2F]">Privacy Policy</a></li>
+            <li><a href="#" class="transition hover:text-[#358A2F]">Terms of Use</a></li>
+            <li><a href="#" class="transition hover:text-[#358A2F]">Cookie Policy</a></li>
+            <li><a href="#" class="transition hover:text-[#358A2F]">Disclaimer</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+
+</html>

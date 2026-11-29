@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bacterial Leaf Spot | Agri Vision</title>
+
+    <link rel="stylesheet" href="../dist/output.css" />
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="bg-white text-gray-900 antialiased overflow-x-hidden">
+
+    <!-- navbar -->
+    <header class="relative z-30 w-full bg-white font-['DM_Sans',sans-serif] shadow-[0_1px_0_rgba(0,0,0,0.06)]">
+
+        <div
+            class="mx-auto grid h-18 w-full max-w-360 grid-cols-[1fr_auto] items-center px-5 md:grid-cols-[1fr_auto_1fr] lg:px-20">
+
+            <!-- logo -->
+            <a href="./explore-disease.html" class="shrink-0 justify-self-start">
+                <img src="../images/navlogo.png" alt="Agri Vision" class="h-9 w-auto sm:h-11">
+            </a>
+
+            <!-- links (desktop) -->
+            <nav class="hidden items-center gap-5 text-[12px] font-bold leading-none text-black md:flex lg:gap-8.5">
+
+                <a href="../index.html" target="_self" class="transition hover:text-[#358A2F] ml-2.5 relative py-2">Home</a>
+
+                <a href="./about_us.html" target="_self"
+                    class="flex items-center gap-1 transition hover:text-[#358A2F] ml-2.5 relative py-2">
+                    About Us
+                    <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </a>
+
+                <a href="./diseases.html" class="transition hover:text-[#358A2F]">Diseases</a>
+
+                <a href="./crops.html" target="_self" class="ml-2.5 transition hover:text-[#358A2F]">Crops</a>
+
+                <a href="./how-it-works.html" class="transition hover:text-[#358A2F]">How It Works</a>
+
+                <a href="./articles.html" target="_self" class="transition hover:text-[#358A2F]">Articles</a>
+
+                <a href="./contact.html" class="transition hover:text-[#358A2F]">Contact</a>
+
+            </nav>
+
+            <!-- login button and menu icon -->
+            <div class="flex items-center justify-end gap-3">
+
+                <a href="#"
+                    class="group hidden h-11 items-center gap-4 rounded-full bg-[#1f5a2b] pl-6 pr-1.5 text-[13px] font-medium text-white transition hover:bg-[#184a23] sm:flex">
+                    Login
+                    <span
+                        class="flex h-8 w-8 items-center justify-center rounded-full bg-[#d4f56b] text-[#1f5a2b] transition group-hover:translate-x-0.5">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14" />
+                            <path d="m13 6 6 6-6 6" />
+                        </svg>
+                    </span>
+                </a>
+
+                <button id="menuBtn"
+                    class="flex h-9 w-9 items-center justify-center rounded-md border border-gray-300 text-black md:hidden"
+                    type="button">
+                    <i class="fa-solid fa-bars text-[15px]"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- mobile menu -->
+        <div id="mobileMenu" class="hidden border-t border-gray-200 bg-white px-5 py-4 md:hidden">
+            <nav class="flex flex-col gap-4 text-[13px] font-semibold text-gray-700">
+                <a href="../index.html" target="_self" class="hover:text-[#358A2F]">Home</a>
+                <a href="./about_us.html" target="_self" class="hover:text-[#358A2F]">About Us</a>
+                <a href="./diseases.html" class="hover:text-[#358A2F]">Diseases</a>
+                <a href="./crops.html" target="_self" class="hover:text-[#358A2F]">Crops</a>
+                <a href="./how-it-works.html" class="hover:text-[#358A2F]">How It Works</a>
+                <a href="./articles.html" class="hover:text-[#358A2F]">Articles</a>
+                <a href="./contact.html" class="hover:text-[#1E8211]">Contact</a>
+                <a href="#"
+                    class="mt-1 inline-flex w-fit items-center gap-2 rounded-xl bg-[#2f7d32] px-4 py-2.5 text-[12px] font-semibold text-white sm:hidden">
+                    Login
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </nav>
+        </div>
+
+    </header>
+
+    <main class="overflow-x-hidden font-['DM_Sans',sans-serif]">
+
+        <!-- hero -->
+        <section class="bg-[#eaf4e0] pb-8 pt-5 sm:pb-10 sm:pt-6">
+            <div class="mx-auto max-w-270 px-4 sm:px-5">
+
+                <!-- breadcrumb -->
+                <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-[10px] leading-4 text-gray-700">
+                    <a href="../index.html" class="transition hover:text-[#358A2F]">Home</a>
+                    <span>/</span>
+                    <a href="./diseases.html" class="transition hover:text-[#358A2F]">Diseases</a>
+                    <span>/</span>
+                    <span class="font-medium text-black">Bacterial Leaf Spot</span>
+                </nav>
+
+                <div class="mt-5 grid items-center gap-6 md:grid-cols-[1fr_1.15fr] md:gap-8">
+
+                    <!-- left text -->
+                    <div class="min-w-0">
+
+                        <div class="flex flex-wrap items-center gap-5">
+                            <span
+                                class="rounded-full border border-[#e8a3ab] bg-[#fdecee] px-3 py-1 text-[10px] font-bold leading-3 text-[#b4232f]">Bacterial</span>
+                            <span
+                                class="rounded-full px-3 py-1 text-[10px] font-bold uppercase leading-3 tracking-wide text-[#1E8211]">Tomato</span>
+                        </div>
+
+                        <h1
+                            class="mt-3 wrap-break-word max-w-50 text-[32px] font-bold leading-[1.1] tracking-tight text-black min-[400px]:text-[38px] md:text-[44px]">
+                            Bacterial Leaf Spot</h1>
+
+                        <p class="mt-4 text-[13px] font-semibold leading-5 text-black sm:text-[14px]">Small spots. A
+                            reason to act early.</p>
+
+                        <p class="mt-3 max-w-sm text-[12px] leading-4 text-gray-800">Understand the symptoms,
+                            reduce spread, and protect healthy growth with practical disease-management steps.</p>
+
+                        <a href="./leaf-analysis.html"
+                            class="mt-4 inline-flex h-8 items-center rounded-full bg-[#1E8211] px-5 text-[12px] font-semibold text-white transition hover:bg-[#186b0d]">
+                            Analyze a leaf
+                        </a>
+
+                        <p class="mt-5 text-[12px] leading-3.5 text-gray-700">Caused by <span
+                                class=" text-black">Xanthomonas bacteria</span></p>
+                    </div>
+
+                    <!-- right image card -->
+                    <div
+                        class="relative aspect-16/10 w-full overflow-hidden rounded-xl bg-white shadow-[0_6px_20px_rgba(0,0,0,0.06)] md:ml-auto">
+                        <img src="../images/Tomato leaf with bacterial spotting.png" alt="Tomato leaf with bacterial leaf spot"
+                            class="h-full w-full object-contain p-4 pb-7">
+                        <p class="absolute bottom-5 left-5 text-[12px] leading-3 text-gray-500">Illustrative symptom example
+                            · not a diagnosis</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- recognize the signs -->
+        <section class="bg-white pb-6 pt-10 sm:pt-12">
+            <div class="mx-auto max-w-300 px-4 sm:px-5">
+
+                <h2 class="text-[22px] font-bold leading-7 text-black sm:text-[26px]">Recognize the signs</h2>
+
+                <div class="mt-4 grid gap-4 sm:grid-cols-3">
+
+                    <div class="rounded-lg bg-[#eef6e8] px-4 pb-4 pt-3.5">
+                        <p class="text-[15px] font-medium leading-4 text-[#1E8211]">01</p>
+                        <h3 class="mt-1.5 text-[18px] font-semibold leading-4.5 text-black">Leaf spots</h3>
+                        <p class="mt-2 max-w-60 text-[12px] leading-4 text-gray-700">Small, dark or water-soaked spots may
+                            appear on leaves, sometimes with yellow halos.</p>
+                    </div>
+
+                    <div class="rounded-lg bg-[#eef6e8] px-4 pb-4 pt-3.5">
+                        <p class="text-[15px] font-medium leading-4 text-[#1E8211]">02</p>
+                        <h3 class="mt-1.5 text-[18px] font-semibold leading-4.5 text-black">Yellowing and leaf drop
+                        </h3>
+                        <p class="mt-2 max-w-60 text-[12px] leading-4 text-gray-700">Spots can merge. Affected leaves may
+                            yellow and fall early.</p>
+                    </div>
+
+                    <div class="rounded-lg bg-[#eef6e8] px-4 pb-4 pt-3.5">
+                        <p class="text-[15px] font-medium leading-4 text-[#1E8211]">03</p>
+                        <h3 class="mt-1.5 text-[18px] font-semibold leading-4.5 text-black">How it spreads</h3>
+                        <p class="mt-2 max-w-60 text-[12px] leading-4 text-gray-700">Splashing water, wet leaves, and
+                            contaminated tools can move bacteria between plants.</p>
+                    </div>
+                </div>
+
+                <p class="mt-5 text-[12px] leading-3.5 text-gray-500">Other diseases can look similar. Confirm the
+                    cause with a plant analysis if unsure.</p>
+            </div>
+        </section>
+
+        <!-- treatment -->
+        <section class="bg-white py-8 sm:py-10">
+            <div class="mx-auto max-w-300 px-4 sm:px-5">
+
+                <p class="text-[13px] font-medium leading-4 text-[#1E8211]">Treat carefully. Protect healthy growth.
+                </p>
+                <h2 class="mt-1 text-[22px] font-bold leading-7 text-black sm:text-[26px]">Treatment &amp; disease
+                    management</h2>
+
+                <!-- notice -->
+                <div class="mt-4 rounded-lg border border-[#f1d9a2] bg-[#fdf3dc] px-4 py-3.5">
+                    <h3 class="text-[15px] font-semibold text-center leading-4.5 text-black">Can bacterial leaf spot be cured?
+                    </h3>
+                    <p class="mt-2.5 px-20 text-[13px] leading-5 text-gray-800">There is no cure for infected plants.
+                        Treatment focuses on limiting spread and protecting healthy tissue, so acting early matters
+                        most.</p>
+                </div>
+
+                <!-- steps -->
+                <div class="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+
+                    <div class="flex gap-3">
+                        <span class="w-5 shrink-0 text-[12px] font-medium leading-4 text-[#1E8211]">01</span>
+                        <div class="min-w-0">
+                            <h3 class="text-[15px] font-semibold leading-4.5 text-black">Limit contact with
+                                infected plants</h3>
+                            <p class="mt-2 text-[13px] leading-4 text-gray-700">Keep affected plants separate and
+                                handle healthy plants first, before touching infected ones.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <span class="w-5 shrink-0 text-[12px] font-medium leading-4 text-[#1E8211]">02</span>
+                        <div class="min-w-0">
+                            <h3 class="text-[15px] font-semibold leading-4.5 text-black">Keep leaves dry</h3>
+                            <p class="mt-2 text-[13px] leading-4 text-gray-700">Water at the base of the plant and
+                                avoid working in the crop while leaves are wet.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <span class="w-5 shrink-0 text-[12px] font-medium leading-4 text-[#1E8211]">03</span>
+                        <div class="min-w-0">
+                            <h3 class="text-[15px] font-semibold leading-4.5 text-black">Clean tools and growing
+                                area</h3>
+                            <p class="mt-2 text-[13px] leading-4 text-gray-700">Disinfect tools, stakes, and
+                                trays. Follow the label directions and remove infected debris.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <span class="w-5 shrink-0 text-[12px] font-medium leading-4 text-[#1E8211]">04</span>
+                        <div class="min-w-0">
+                            <h3 class="text-[15px] font-semibold leading-4.5 text-black">Choose products with
+                                local advice</h3>
+                            <p class="mt-2 text-[13px] leading-4 text-gray-700">Copper-based products may help
+                                limit spread on some crops. Ask a local extension office first.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="mx-auto mt-6 px-30 text-[12px] leading-3.5 text-gray-500">For any
+                    pesticide, follow the local label, protective equipment requirements, and harvest intervals. Do not improvise mixtures or doses.</p>
+            </div>
+        </section>
+
+        <!-- prevention -->
+        <section class="bg-white pb-10 pt-6 sm:pb-12">
+            <div class="mx-auto max-w-300 px-4 sm:px-5">
+
+                <p class="text-[12px] font-medium leading-4 text-[#1E8211]">Prevention matters most</p>
+                <h2 class="mt-4 text-[22px] font-bold leading-7 text-black sm:text-[26px]">Give the next crop a
+                    healthier start.</h2>
+
+                <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+
+                    <div class="rounded-lg hover:bg-[#eef6e8] px-4 pb-4 pt-3.5">
+                        <h3 class="text-[15px] font-semibold leading-4.5 text-black">Start clean</h3>
+                        <p class="mt-2 max-w-37 text-[13px] leading-4 text-gray-700">Use disease-free seed and healthy
+                            transplants from a trusted source.</p>
+                    </div>
+
+                    <div class="rounded-lg hover:bg-[#eef6e8] px-4 pb-4 pt-3.5">
+                        <h3 class="text-[15px] font-semibold leading-4.5 text-black">Reduce splash</h3>
+                        <p class="mt-2 max-w-37 text-[13px] leading-4 text-gray-700">Use drip irrigation and mulch to keep
+                            soil and water off the leaves.</p>
+                    </div>
+
+                    <div class="rounded-lg hover:bg-[#eef6e8] px-4 pb-4 pt-3.5">
+                        <h3 class="text-[15px] font-semibold leading-4.5 text-black">Clear crop debris</h3>
+                        <p class="mt-2 max-w-37 text-[13px] leading-4 text-gray-700">Remove infected plant material after
+                            harvest to reduce carryover.</p>
+                    </div>
+
+                    <div class="rounded-lg hover:bg-[#eef6e8] px-4 pb-4 pt-3.5">
+                        <h3 class="text-[15px] font-semibold leading-4.5 text-black">Plant rotation</h3>
+                        <p class="mt-2 max-w-37 text-[13px] leading-4 text-gray-700">Rotate to a non-host crop for a year or
+                            more between plantings.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- cta band -->
+        <section class="bg-white pb-4">
+            <div class="mx-auto max-w-300 px-4 sm:px-5">
+
+                <div
+                    class="flex flex-col gap-4 rounded-lg bg-[#2f8a2f] px-5 py-5 text-white sm:flex-row sm:items-center sm:justify-between sm:px-6">
+
+                    <div class="min-w-0">
+                        <h2 class="text-[18px] font-semibold leading-6 sm:text-[20px]">Before you treat, confirm the
+                            cause.</h2>
+                        <p class="mt-3 max-w-100 text-[11px] leading-4 text-white/90">Similar spots can have different causes. A local plant clinic or extension adviser can help confirm a diagnosis.</p>
+                    </div>
+
+                    <a href="./leaf-analysis.html"
+                        class="inline-flex h-8 w-fit shrink-0 items-center rounded-full bg-white px-10 py-3 mt-6 text-[10px] font-semibold text-[#1b3d1f] transition hover:bg-[#eaf5c9]">
+                        Analyze a leaf
+                    </a>
+                </div>
+
+                <p class="mt-4 text-[12px] leading-3.5 text-gray-500">Source: University of Minnesota Extension —
+                    Bacterial spot of tomato and pepper.</p>
+                <p class="mt-4 text-[12px] leading-3.5 text-gray-500">Educational guidance, not a confirmed
+                    diagnosis or a substitute for local agricultural advice.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- footer -->
+    <footer id="contact"
+        class="relative min-h-130.5 overflow-hidden bg-[#fdfcf6] font-['DM_Sans',sans-serif] text-[#111]">
+
+        <!-- background image -->
+        <div class="absolute inset-x-0 bottom-0 z-0 h-90 lg:inset-0 lg:h-full">
+            <img src="../images/footer-img.png" alt="Green farmland background"
+                class="h-full w-full object-cover object-bottom">
+
+            <div class="absolute inset-0 lg:hidden"
+                style="background:linear-gradient(to bottom,#fdfcf6 0%,rgba(253,252,246,0.7) 35%,rgba(253,252,246,0) 75%);">
+            </div>
+
+            <div class="absolute inset-0 hidden lg:block"
+                style="background:linear-gradient(to bottom,#fdfcf6 0%,rgba(253,252,246,0.92) 30%,rgba(253,252,246,0.4) 52%,rgba(253,252,246,0) 63%);">
+            </div>
+        </div>
+
+        <div class="relative z-10 mx-auto max-w-302.5 px-4 pb-55 pt-20 sm:px-5 lg:px-8 lg:pb-40 xl:px-0">
+
+            <div
+                class="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr] xl:grid-cols-[621px_202px_202px_1fr] xl:gap-x-0">
+
+                <!-- logo and social -->
+                <div class="col-span-2 sm:col-span-3 lg:col-span-1">
+
+                    <a href="./admin/index.html" class="inline-block">
+                        <img src="../images/navlogo.png" alt="Agri Vision" class="h-12 w-auto sm:h-14">
+                    </a>
+
+                    <p class="mt-5 max-w-87.5 text-[14px] leading-6 text-[#111]">
+                        Empowering farmers with smart insights for healthier crops and a more sustainable future
+                    </p>
+
+                    <div class="mt-4 flex items-center gap-2">
+                        <a href="#" aria-label="Facebook"
+                            class="flex h-8 w-8 items-center justify-center rounded-[9px] border border-gray-200/90 bg-white/60 text-[12px] text-[#222] shadow-sm backdrop-blur-sm transition hover:text-[#358A2F]">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" aria-label="Instagram"
+                            class="flex h-8 w-8 items-center justify-center rounded-[9px] border border-gray-200/90 bg-white/60 text-[12px] text-[#222] shadow-sm backdrop-blur-sm transition hover:text-[#358A2F]">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="Google"
+                            class="flex h-8 w-8 items-center justify-center rounded-[9px] border border-gray-200/90 bg-white/60 text-[12px] text-[#222] shadow-sm backdrop-blur-sm transition hover:text-[#358A2F]">
+                            <i class="fa-brands fa-google"></i>
+                        </a>
+                    </div>
+
+                    <p class="mt-6 text-[13px] leading-6 text-[#111]">© 2026 <a href="./admin/index.html"
+                            class="hover:text-[#8dc63f]">Agri Vision.</a></p>
+                </div>
+
+                <!-- platform -->
+                <div class="min-w-0">
+                    <h4 class="text-[16px] font-semibold leading-none text-[#111] sm:text-[18px]">Platform</h4>
+                    <ul class="mt-5 space-y-3.5 text-[13px] leading-5 text-[#111]">
+                        <li><a href="./admin/index.html" class="transition hover:text-[#358A2F]">Home</a></li>
+                        <li><a href="./about_us.html" class="transition hover:text-[#358A2F]">About Us</a></li>
+                        <li><a href="./crops.html" class="transition hover:text-[#358A2F]">Explore Crops</a></li>
+                        <li><a href="./diseases.html" class="transition hover:text-[#358A2F]">Plant Disease</a></li>
+                        <li><a href="./how-it-works.html" class="transition hover:text-[#358A2F]">How it works</a></li>
+                        <li><a href="./admin/index.html#analysis" class="transition hover:text-[#358A2F]">AI Plant Analysis</a></li>
+                    </ul>
+                </div>
+
+                <!-- resources -->
+                <div class="min-w-0">
+                    <h4 class="text-[16px] font-semibold leading-none text-[#111] sm:text-[18px]">Resources</h4>
+                    <ul class="mt-5 space-y-3.5 text-[13px] leading-5 text-[#111]">
+                        <li><a href="./admin/index.html#analysis" class="transition hover:text-[#358A2F]">Analyse Plant</a></li>
+                        <li><a href="./diseases.html" class="transition hover:text-[#358A2F]">Disease Library</a></li>
+                        <li><a href="./crops.html" class="transition hover:text-[#358A2F]">Crop Knowledge</a></li>
+                        <li><a href="#" class="transition hover:text-[#358A2F]">Help &amp; Guide</a></li>
+                    </ul>
+                </div>
+
+                <!-- legal -->
+                <div class="min-w-0">
+                    <h4 class="text-[16px] font-semibold leading-none text-[#111] sm:text-[18px]">Legal</h4>
+                    <ul class="mt-5 space-y-3.5 text-[13px] leading-5 text-[#111]">
+                        <li><a href="#" class="transition hover:text-[#358A2F]">Privacy Policy</a></li>
+                        <li><a href="#" class="transition hover:text-[#358A2F]">Terms of Use</a></li>
+                        <li><a href="#" class="transition hover:text-[#358A2F]">Cookie Policy</a></li>
+                        <li><a href="#" class="transition hover:text-[#358A2F]">Disclaimer</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>
